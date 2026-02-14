@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales - Grove POS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <!-- Same sidebar as dashboard -->
+            <div class="sidebar-header">
+                <h2>🌿 GrovePOS</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="sales.html" class="nav-item active">
+                    <span class="nav-icon">🛒</span>
+                    <span>Sales</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    <span>Products</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    <span>Reports</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span class="user-avatar">👤</span>
+                    <span class="user-name">Shop Owner</span>
+                </div>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Point of Sale</h1>
+                <div class="header-actions">
+                    <button id="newSaleBtn" class="btn btn-primary">+ New Transaction</button>
+                </div>
+            </div>
+
+            <div class="sales-grid">
+                <!-- Product Search & Cart -->
+                <div class="cart-section">
+                    <div class="cart-header">
+                        <h2>Current Transaction</h2>
+                        <span id="transactionTime"></span>
+                    </div>
+                    
+                    <div class="product-search">
+                        <input type="text" id="productSearch" placeholder="Search products by name or barcode...">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Paint">Paint</option>
+                            <option value="Tools">Tools</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Plumbing">Plumbing</option>
+                        </select>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be loaded here -->
+                    </div>
+
+                    <div class="cart-container">
+                        <h3>Shopping Cart</h3>
+                        <div class="cart-items" id="cartItems">
+                            <!-- Cart items will appear here -->
+                        </div>
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="cartSubtotal">Ksh0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (12%):</span>
+                                <span id="cartTax">Ksh0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="cartTotal">Ksh0.00</span>
+                            </div>
+                            <div class="summary-row profit">
+                                <span>Est. Profit:</span>
+                                <span id="cartProfit">Ksh0.00</span>
+                            </div>
+                        </div>
+                        <div class="summary-row">
+                          <span>Cash Received:</span>
+                          <input type="number" id="cashReceived" min="0" placeholder="Enter amount customer gives">
+                      </div>
+                      <div class="summary-row">
+                          <span>Change:</span>
+                          <span id="changeDue">KSH 0.00</span>
+                      </div>
+                      
+                        <div class="cart-actions">
+                            <button id="checkoutBtn" class="btn btn-success btn-large">Complete Sale</button>
+                            <button id="clearCartBtn" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales History -->
+                <div class="sales-history">
+                    <h3>Today's Transactions</h3>
+                    <div class="table-responsive">
+                        <table id="salesHistoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Profit</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesHistoryBody">
+                                <!-- Sales history will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+   
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/sales.js"></script>
+    <script type="module" src="js/auth.js"></script> <!-- Add this -->
+
+</body>
+</html>
